@@ -2736,6 +2736,152 @@
   },
   "type": "object"
  },
+ "ledfx.effects.flare:flare": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "color": {
+    "default": "#FFFFFF",
+    "description": "Color of the sparkles",
+    "format": "color",
+    "title": "Color",
+    "type": "string"
+   },
+   "sparkles_max": {
+    "default": 10,
+    "description": "max number of sparkles",
+    "maximum": 20,
+    "minimum": 1,
+    "title": "Sparkles Max",
+    "type": "integer"
+   },
+   "sparkles_size": {
+    "default": 3.0,
+    "description": "Width of a sparkle in % of the strip",
+    "maximum": 30,
+    "minimum": 0.5,
+    "title": "Sparkles Size",
+    "type": "number"
+   },
+   "sparkles_time": {
+    "default": 1.0,
+    "description": "secs to die off",
+    "maximum": 2,
+    "minimum": 0.01,
+    "title": "Sparkles Time",
+    "type": "number"
+   },
+   "sparkles_threshold": {
+    "default": 0.6,
+    "description": "level to trigger",
+    "maximum": 0.9,
+    "minimum": 0.1,
+    "title": "Sparkles Threshold",
+    "type": "number"
+   },
+   "speed": {
+    "default": 50,
+    "description": "Sparkle travel in % of the strip per second",
+    "maximum": 100,
+    "minimum": 0,
+    "title": "Speed",
+    "type": "integer"
+   },
+   "flash_time": {
+    "default": 1.0,
+    "description": "secs for a triggered flash to fade out",
+    "maximum": 5,
+    "minimum": 0.1,
+    "title": "Flash Time",
+    "type": "number"
+   },
+   "scan_virtual": {
+    "default": "",
+    "description": "Virtual running Scan: sparkles spawn at its scan eye. Empty: random places",
+    "title": "Scan Virtual",
+    "type": "string",
+    "x-ledfx-enum-source": "virtuals"
+   },
+   "frequency_range": {
+    "default": "Lows (beat+bass)",
+    "description": "Frequency range for the beat detection",
+    "enum": [
+     "Beat",
+     "Bass",
+     "Lows (beat+bass)",
+     "Mids",
+     "High"
+    ],
+    "title": "Frequency Range",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
  "ledfx.effects.frontend:frontend": {
   "additionalProperties": true,
   "properties": {
@@ -4029,6 +4175,137 @@
     "maximum": 0.9,
     "minimum": 1e-05,
     "title": "Reactivity",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.layer_mixer:layer_mixer": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "layer_1": {
+    "default": "",
+    "description": "Bottom layer: virtual to source pixels from",
+    "title": "Layer 1",
+    "type": "string",
+    "x-ledfx-enum-source": "virtuals"
+   },
+   "opacity_1": {
+    "default": 1.0,
+    "description": "Opacity of layer 1",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Opacity 1",
+    "type": "number"
+   },
+   "layer_2": {
+    "default": "",
+    "description": "Layer 2: virtual to source pixels from",
+    "title": "Layer 2",
+    "type": "string",
+    "x-ledfx-enum-source": "virtuals"
+   },
+   "opacity_2": {
+    "default": 1.0,
+    "description": "Opacity of layer 2",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Opacity 2",
+    "type": "number"
+   },
+   "layer_3": {
+    "default": "",
+    "description": "Layer 3: virtual to source pixels from",
+    "title": "Layer 3",
+    "type": "string",
+    "x-ledfx-enum-source": "virtuals"
+   },
+   "opacity_3": {
+    "default": 1.0,
+    "description": "Opacity of layer 3",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Opacity 3",
+    "type": "number"
+   },
+   "layer_4": {
+    "default": "",
+    "description": "Top layer: virtual to source pixels from",
+    "title": "Layer 4",
+    "type": "string",
+    "x-ledfx-enum-source": "virtuals"
+   },
+   "opacity_4": {
+    "default": 1.0,
+    "description": "Opacity of layer 4",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Opacity 4",
     "type": "number"
    }
   },

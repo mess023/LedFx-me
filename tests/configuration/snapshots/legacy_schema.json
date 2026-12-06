@@ -3339,6 +3339,147 @@
     "background_mode"
    ]
   },
+  "flare": {
+   "schema": {
+    "properties": {
+     "blur": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10,
+      "title": "Blur",
+      "description": "Amount to blur the effect",
+      "default": 0.0
+     },
+     "flip": {
+      "type": "boolean",
+      "title": "Flip",
+      "description": "Flip the effect",
+      "default": false
+     },
+     "mirror": {
+      "type": "boolean",
+      "title": "Mirror",
+      "description": "Mirror the effect",
+      "default": false
+     },
+     "brightness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Brightness",
+      "description": "Brightness of strip",
+      "default": 1.0
+     },
+     "background_color": {
+      "type": "color",
+      "gradient": false,
+      "title": "Background Color",
+      "description": "Apply a background color",
+      "default": "#000000"
+     },
+     "background_brightness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Background Brightness",
+      "description": "Brightness of the background color",
+      "default": 1.0
+     },
+     "diag": {
+      "type": "boolean",
+      "title": "Diag",
+      "description": "Enable diagnostic logging",
+      "default": false
+     },
+     "advanced": {
+      "type": "boolean",
+      "title": "Advanced",
+      "description": false
+     },
+     "color": {
+      "type": "color",
+      "gradient": false,
+      "title": "Color",
+      "description": "Color of the sparkles",
+      "default": "#FFFFFF"
+     },
+     "sparkles_max": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "title": "Sparkles Max",
+      "description": "max number of sparkles",
+      "default": 10
+     },
+     "sparkles_size": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 30,
+      "title": "Sparkles Size",
+      "description": "Width of a sparkle in % of the strip",
+      "default": 3.0
+     },
+     "sparkles_time": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2,
+      "title": "Sparkles Time",
+      "description": "secs to die off",
+      "default": 1.0
+     },
+     "sparkles_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.9,
+      "title": "Sparkles Threshold",
+      "description": "level to trigger",
+      "default": 0.6
+     },
+     "speed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "title": "Speed",
+      "description": "Sparkle travel in % of the strip per second",
+      "default": 50
+     },
+     "flash_time": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5,
+      "title": "Flash Time",
+      "description": "secs for a triggered flash to fade out",
+      "default": 1.0
+     },
+     "scan_virtual": {
+      "type": "string",
+      "title": "Scan Virtual",
+      "description": "Virtual running Scan: sparkles spawn at its scan eye. Empty: random places",
+      "default": ""
+     },
+     "frequency_range": {
+      "type": "string",
+      "enum": [
+       "Beat",
+       "Bass",
+       "Lows (beat+bass)",
+       "Mids",
+       "High"
+      ],
+      "title": "Frequency Range",
+      "description": "Frequency range for the beat detection",
+      "default": "Lows (beat+bass)"
+     }
+    }
+   },
+   "id": "flare",
+   "name": "Flare",
+   "category": "Classic",
+   "uses_melbank_range": false,
+   "advanced_keys": [
+    "diag"
+   ]
+  },
   "frontend": {
    "schema": {
     "properties": {
@@ -4572,6 +4713,133 @@
    "name": "Lava lamp",
    "category": "Atmospheric",
    "uses_melbank_range": false,
+   "advanced_keys": [
+    "diag"
+   ]
+  },
+  "layer_mixer": {
+   "schema": {
+    "properties": {
+     "blur": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10,
+      "title": "Blur",
+      "description": "Amount to blur the effect",
+      "default": 0.0
+     },
+     "flip": {
+      "type": "boolean",
+      "title": "Flip",
+      "description": "Flip the effect",
+      "default": false
+     },
+     "mirror": {
+      "type": "boolean",
+      "title": "Mirror",
+      "description": "Mirror the effect",
+      "default": false
+     },
+     "brightness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Brightness",
+      "description": "Brightness of strip",
+      "default": 1.0
+     },
+     "background_color": {
+      "type": "color",
+      "gradient": false,
+      "title": "Background Color",
+      "description": "Apply a background color",
+      "default": "#000000"
+     },
+     "background_brightness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Background Brightness",
+      "description": "Brightness of the background color",
+      "default": 1.0
+     },
+     "diag": {
+      "type": "boolean",
+      "title": "Diag",
+      "description": "Enable diagnostic logging",
+      "default": false
+     },
+     "advanced": {
+      "type": "boolean",
+      "title": "Advanced",
+      "description": false
+     },
+     "layer_1": {
+      "type": "string",
+      "title": "Layer 1",
+      "description": "Bottom layer: virtual to source pixels from",
+      "default": ""
+     },
+     "opacity_1": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Opacity 1",
+      "description": "Opacity of layer 1",
+      "default": 1.0
+     },
+     "layer_2": {
+      "type": "string",
+      "title": "Layer 2",
+      "description": "Layer 2: virtual to source pixels from",
+      "default": ""
+     },
+     "opacity_2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Opacity 2",
+      "description": "Opacity of layer 2",
+      "default": 1.0
+     },
+     "layer_3": {
+      "type": "string",
+      "title": "Layer 3",
+      "description": "Layer 3: virtual to source pixels from",
+      "default": ""
+     },
+     "opacity_3": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Opacity 3",
+      "description": "Opacity of layer 3",
+      "default": 1.0
+     },
+     "layer_4": {
+      "type": "string",
+      "title": "Layer 4",
+      "description": "Top layer: virtual to source pixels from",
+      "default": ""
+     },
+     "opacity_4": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Opacity 4",
+      "description": "Opacity of layer 4",
+      "default": 1.0
+     }
+    }
+   },
+   "id": "layer_mixer",
+   "name": "Layer Mixer",
+   "category": "Non-Reactive",
+   "uses_melbank_range": false,
+   "hidden_keys": [
+    "background_color",
+    "background_brightness"
+   ],
    "advanced_keys": [
     "diag"
    ]

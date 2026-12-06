@@ -18,7 +18,7 @@ def is_alive(thing):
 
 
 class Sparkle:
-    def __init__(self, now, pos, width, speed, die_off):
+    def __init__(self, now, pos, width, speed, die_off, color=None):
         self.pos = int(pos)
         self.width = int(width)
         self.speed = speed
@@ -26,7 +26,9 @@ class Sparkle:
         self.born = now
         self.alive = True
         self.health = 1.0
-        self.white = np.array(parse_color("white"), dtype=float)
+        self.white = (
+            np.array(parse_color("white"), dtype=float) if color is None else color
+        )
 
     def age(self, now, frame_time, pixel_count):
         if now - self.born > self.die_off:

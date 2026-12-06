@@ -318,9 +318,14 @@ INSTANCE_ID_FIELDS = {
         for model in ("NowPlayingGradient", "NowPlayingTrackText", "NowPlayingAlbumArt")
     },
     ("effects", "radial", "properties", "source_virtual"): "virtuals",
+    ("effects", "flare", "properties", "scan_virtual"): "virtuals",
     **{
         ("effects", "blender", "properties", key): "virtuals"
         for key in ("mask", "foreground", "background")
+    },
+    **{
+        ("effects", "layer_mixer", "properties", f"layer_{n}"): "virtuals"
+        for n in (1, 2, 3, 4)
     },
     **{
         ("devices", device, "properties", "com_port"): "com_ports"
